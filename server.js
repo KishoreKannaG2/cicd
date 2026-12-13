@@ -4,7 +4,7 @@ const app=express();
 const PORT = process.env.PORT || 3000;
 
 app.get('/', (req,res)=>{
-  res.end("welcome to express server 2.0" ) 
+  res.end("welcome to express server 2.0 " ) 
 });
 
 app.listen(PORT, ()=>{
