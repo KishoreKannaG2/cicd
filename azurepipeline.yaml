@@ -32,9 +32,9 @@ steps:
   # Deploy to Azure App Service
   - task: AzureWebApp@1
     inputs:
-      azureSubscription: 'YOUR-SERVICE-CONNECTION'
+      azureSubscription: 'node-cicd'
       appType: 'webAppLinux'
-      appName: 'YOUR-APP-SERVICE-NAME'
+      appName: 'loc'
       package: '$(Build.ArtifactStagingDirectory)/app.zip'
       runtimeStack: 'NODE|20-lts'
     displayName: 'Deploy to Azure App Service'
