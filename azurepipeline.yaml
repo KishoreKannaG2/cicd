@@ -1,0 +1,41 @@
+
+trigger:
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  nodeVersion: '20.x'
+
+steps:
+  # Install Node.js
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '$(nodeVersion)'
+    displayName: 'Install Node.js'
+
+  # Install dependencies
+  - script: npm install --omit=dev
+    displayName: 'Install dependencies'
+
+  # Create ZIP package
+  - task: ArchiveFiles@2
+    inputs:
+      rootFolderOrFile: '$(System.DefaultWorkingDirectory)'
+      includeRootFolder: false
+      archiveType: zip
+      archiveFile: '$(Build.ArtifactStagingDirectory)/app.zip'
+      replaceExistingArchive: true
+    displayName: 'Archive application'
+
+  # Deploy to Azure App Service
+  - task: AzureWebApp@1
+    inputs:
+      azureSubscription: 'YOUR-SERVICE-CONNECTION'
+      appType: 'webAppLinux'
+      appName: 'YOUR-APP-SERVICE-NAME'
+      package: '$(Build.ArtifactStagingDirectory)/app.zip'
+      runtimeStack: 'NODE|20-lts'
+    displayName: 'Deploy to Azure App Service'
+
